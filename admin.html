@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What They Won't Say - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/Logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="images/Logo.png" alt="What They Wont Say" class="nav-logo">
+                <div class="logo-text">
+                    What They Won't Say - Admin
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><b>Home</b></a></li>
+                    <li><a href="articles.html"><b>Articles</b></a></li>
+                    <li><a href="about.html"><b>About</b></a></li>
+                    <li><a href="admin.html"><b>Admin Panel</b></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login Section -->
+        <section id="login-section" class="login-container">
+            <h2 class="login-title">Admin Login</h2>
+            <div id="login-notification" class="notification hidden"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard" class="admin-container hidden">
+            <div id="dashboard-notification" class="notification hidden"></div>
+
+            <div class="admin-section">
+                <h2>News Ticker Management</h2>
+                <form id="ticker-form">
+                    <div class="form-group">
+                        <label for="ticker-content">Ticker Content</label>
+                        <textarea id="ticker-content" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Update Ticker</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2>Add New Article</h2>
+                <form id="article-form">
+                    <div class="form-group">
+                        <label for="article-title">Article Title</label>
+                        <input type="text" id="article-title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-description">Short Description</label>
+                        <textarea id="article-description" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-content">Article Content (HTML)</label>
+                        <textarea id="article-content" class="form-control" rows="10" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-author">Author Name</label>
+                        <input type="text" id="article-author" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn">Add Article</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2>Manage Existing Articles</h2>
+                <ul id="articles-list" class="article-list">
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <h2>What They Won't Say - Admin Panel</h2>
+            <div class="footer-links">
+                <a href="index.html">Back to Home</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginSection = document.getElementById('login-section');
+            const adminDashboard = document.getElementById('admin-dashboard');
+            const loginForm = document.getElementById('login-form');
+            const loginNotification = document.getElementById('login-notification');
+            const dashboardNotification = document.getElementById('dashboard-notification');
+            const tickerForm = document.getElementById('ticker-form');
+            const articleForm = document.getElementById('article-form');
+            const articlesList = document.getElementById('articles-list');
+
+            if (localStorage.getItem('adminAuthenticated') === 'true') {
+                showAdminDashboard();
+                loadArticles();
+                loadTickerContent();
+            }
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if (username === 'admin' && password === 'password123') {
+                    localStorage.setItem('adminAuthenticated', 'true');
+                    showAdminDashboard();
+                    loadArticles();
+                    loadTickerContent();
+                    showNotification(loginNotification, 'Login successful!', false);
+                } else {
+                    showNotification(loginNotification, 'Invalid credentials. Please try again.', true);
+                }
+            });
+
+            // Ticker form submission
+            tickerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const tickerContent = document.getElementById('ticker-content').value;
+                localStorage.setItem('newsTicker', tickerContent);
+
+                showNotification(dashboardNotification, 'News ticker updated successfully!', false);
+            });
+
+            articleForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const title = document.getElementById('article-title').value;
+                const description = document.getElementById('article-description').value;
+                const content = document.getElementById('article-content').value;
+                const author = document.getElementById('article-author').value;
+
+                // Generate a unique ID for the article
+                const id = Date.now().toString();
+
+                // Create article object
+                const article = {
+                    id,
+                    title,
+                    description,
+                    content,
+                    author,
+                    date: new Date().toISOString()
+                };
+
+                let articles = JSON.parse(localStorage.getItem('articles') || '[]');
+                articles.push(article);
+                localStorage.setItem('articles', JSON.stringify(articles));
+
+                articleForm.reset();
+                loadArticles();
+
+                showNotification(dashboardNotification, 'Article added successfully!', false);
+            });
+
+            function showAdminDashboard() {
+                loginSection.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+            }
+
+            function loadArticles() {
+                const articles = JSON.parse(localStorage.getItem('articles') || '[]');
+
+                if (articles.length === 0) {
+                    articlesList.innerHTML = '<li class="article-item">No articles found.</li>';
+                    return;
+                }
+
+                articlesList.innerHTML = '';
+                articles.forEach(article => {
+                    const li = document.createElement('li');
+                    li.className = 'article-item';
+
+                    li.innerHTML = `
+                        <div>
+                            <strong>${article.title}</strong> by ${article.author}
+                        </div>
+                        <div class="article-actions">
+                            <button class="btn" onclick="editArticle('${article.id}')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteArticle('${article.id}')">Delete</button>
+                        </div>
+                    `;
+
+                    articlesList.appendChild(li);
+                });
+            }
+
+            function loadTickerContent() {
+                const tickerContent = localStorage.getItem('newsTicker') || '';
+                document.getElementById('ticker-content').value = tickerContent;
+            }
+
+            function showNotification(element, message, isError) {
+                element.textContent = message;
+                element.classList.remove('hidden');
+
+                if (isError) {
+                    element.classList.add('error');
+                } else {
+                    element.classList.remove('error');
+                }
+
+                setTimeout(() => {
+                    element.classList.add('hidden');
+                }, 3000);
+            }
+
+            window.editArticle = function(id) {
+                const articles = JSON.parse(localStorage.getItem('articles') || '[]');
+                const article = articles.find(a => a.id === id);
+
+                if (article) {
+                    document.getElementById('article-title').value = article.title;
+                    document.getElementById('article-description').value = article.description;
+                    document.getElementById('article-content').value = article.content;
+                    document.getElementById('article-author').value = article.author;
+
+                    const updatedArticles = articles.filter(a => a.id !== id);
+                    localStorage.setItem('articles', JSON.stringify(updatedArticles));
+
+                    document.getElementById('article-form').scrollIntoView();
+
+                    showNotification(dashboardNotification, 'Article loaded for editing.', false);
+                }
+            };
+
+            window.deleteArticle = function(id) {
+                if (confirm('Are you sure you want to delete this article?')) {
+                    const articles = JSON.parse(localStorage.getItem('articles') || '[]');
+                    const updatedArticles = articles.filter(a => a.id !== id);
+                    localStorage.setItem('articles', JSON.stringify(updatedArticles));
+
+                    loadArticles();
+                    showNotification(dashboardNotification, 'Article deleted successfully.', false);
+                }
+            };
+        });
+    </script>
+</body>
+</html>

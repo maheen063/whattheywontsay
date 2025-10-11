@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What They Won't Say - Articles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    </script>
+    <link rel="icon" type="image/png" href="images/Logo.png">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="images/Logo.png" alt="What They Wont Say" class="nav-logo">
+                <div class="logo-text">
+                    What They Won't Say
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><b>Home</b></a></li>
+                    <li><a href="articles.html"><b>Articles</b></a></li>
+                    <li><a href="about.html"><b>About</b></a></li>
+                    <li><a href="joinus.html"><b>Join us</b></a></li>
+                </ul>
+            </nav>
+
+            <div class="bubble-menu">
+                <div class="bubble">
+                    <button class="menu-btn" id="bubbleMenuBtn">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bubble-menu-overlay" id="bubbleMenuOverlay">
+        <div class="close-btn" id="closeMenuBtn">
+            <span>×</span>
+        </div>
+        <div class="bubble-menu-items">
+            <a href="index.html" class="bubble-nav-item">Home</a>
+            <a href="articles.html" class="bubble-nav-item">Articles</a>
+            <a href="about.html" class="bubble-nav-item">About</a>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeb_7j22VqYVTpP2Ntr1nSN5c86Np6b0wwbHkPr-6_215_AtQ/viewform?usp=dialog"
+                class="bubble-nav-item">Join us</a>
+        </div>
+    </div>
+
+
+    <section class="articles-section" style="background-image: url('images/articlespage.png');">
+        <div class="container">
+            <h1 class="section-title">
+                Featured Articles
+            </h1>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchBar" placeholder="Search articles...">
+            </div>
+
+            <div class="articles-grid">
+
+                <!-- Article Card 1 -->
+                <div class="article-card">
+                    <img src="images/Thumb-Pin.png" width="40px" height="40px" class="thumbpin">
+                    <div class="article-content">
+                        <h3 class="article-title">Why Western Countries Love Refugees Only in Inspirational Stories</h3>
+                        <p class="article-description">Why do Western countries love inspiring refugee stories but not
+                            refugees themselves?</p>
+                        <a href="refugee-article.html" class="read-more-btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Article Card 2 -->
+                <div class="article-card">
+                    <img src="images/Thumb-Pin.png" width="40px" height="40px" class="thumbpin">
+                    <div class="article-content">
+                        <h3 class="article-title">Why abuse survivors don't leave, and why society doesn't get it</h3>
+                        <p class="article-description">Exploring the hidden barriers that keep abuse survivors from
+                            leaving and the societal misconceptions that fuel misunderstanding.</p>
+                        <a href="abuse-article.html" class="read-more-btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Article Card 3 -->
+                <div class="article-card">
+                    <img src="images/Thumb-Pin.png" width="40px" height="40px" class="thumbpin">
+                    <div class="article-content">
+                        <h3 class="article-title">Who Decided The Economy Matters More Than Survival?</h3>
+                        <p class="article-description">A critical look at how society prioritizes economic growth over
+                            human survival and well-being.</p>
+                        <a href="economy-survival-article.html" class="read-more-btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Article Card 4 -->
+                <div class="article-card">
+                    <img src="images/Thumb-Pin.png" width="40px" height="40px" class="thumbpin">
+                    <div class="article-content">
+                        <h3 class="article-title">Surveillance Capitalism: “You Are the Product”</h3>
+                        <p class="article-description">Unpacking how surveillance capitalism turns personal data into
+                            profit, reducing people to products in the digital marketplace.</p>
+                        <a href="survaillance-capitalism-article.html" class="read-more-btn">Read More</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h2>Follow Us</h2>
+        <div class="footer-links">
+            <a href="https://www.instagram.com/what_.theywontsay/">Instagram</a>
+            <a href="https://substack.com/@whattheywontsay?utm_source=user-menu">Substack</a>
+        </div>
+    </footer>
+
+    <script src="script.js">
+
+    </script>
+</body>
+
+</html>
